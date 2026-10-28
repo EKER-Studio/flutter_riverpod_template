@@ -5,22 +5,19 @@ import 'package:flutter_riverpod_boilerplate/features/settings/domain/entities/u
 
 void main() {
   group('UserPreferencesMapper', () {
-    test(
-      'toEntity() converts UserPreferencesModel to UserPreferences entity correctly',
-      () {
-        // Arrange
-        final model = UserPreferencesModel()
-          ..themeMode = 'dark'
-          ..isNotificationsEnabled = false;
+    test('toEntity() converts UserPreferencesModel to UserPreferences entity correctly', () {
+      // Arrange
+      final model = UserPreferencesModel()
+        ..themeMode = 'dark'
+        ..isNotificationsEnabled = false;
 
-        // Act
-        final entity = model.toEntity();
+      // Act
+      final entity = model.toEntity();
 
-        // Assert
-        expect(entity.themeMode, UserThemeMode.dark);
-        expect(entity.isNotificationsEnabled, false);
-      },
-    );
+      // Assert
+      expect(entity.themeMode, UserThemeMode.dark);
+      expect(entity.isNotificationsEnabled, false);
+    });
 
     test(
       'toEntity() defaults to system theme mode if storage value is invalid',
@@ -38,23 +35,20 @@ void main() {
       },
     );
 
-    test(
-      'toModel() converts UserPreferences entity to UserPreferencesModel correctly',
-      () {
-        // Arrange
-        const entity = UserPreferences(
-          themeMode: UserThemeMode.light,
-          isNotificationsEnabled: true,
-        );
+    test('toModel() converts UserPreferences entity to UserPreferencesModel correctly', () {
+      // Arrange
+      const entity = UserPreferences(
+        themeMode: UserThemeMode.light,
+        isNotificationsEnabled: true,
+      );
 
-        // Act
-        final model = entity.toModel();
+      // Act
+      final model = entity.toModel();
 
-        // Assert
-        expect(model.id, userPreferencesSingletonId);
-        expect(model.themeMode, 'light');
-        expect(model.isNotificationsEnabled, true);
-      },
-    );
+      // Assert
+      expect(model.id, userPreferencesSingletonId);
+      expect(model.themeMode, 'light');
+      expect(model.isNotificationsEnabled, true);
+    });
   });
 }

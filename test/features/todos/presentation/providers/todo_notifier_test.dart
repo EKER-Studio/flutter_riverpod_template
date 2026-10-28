@@ -51,9 +51,8 @@ void main() {
       'returns list from the first stream event (without separate getAll call)',
       () async {
         // Arrange
-        when(
-          () => mockRepo.watchAll(),
-        ).thenAnswer((_) => Stream.value(_tTodos));
+        when(() => mockRepo.watchAll())
+            .thenAnswer((_) => Stream.value(_tTodos));
 
         container = _makeContainer(mockRepo);
         container.listen(todoListProvider, (_, _) {});
@@ -95,53 +94,46 @@ void main() {
       await controller.close();
     });
 
-    test(
-      'enters retrying AsyncLoading state when stream consistently errors before first event',
-      () async {
-        // Arrange
-        when(
-          () => mockRepo.watchAll(),
-        ).thenAnswer((_) => Stream.error(Exception('Isar Error')));
+    test('enters retrying AsyncLoading state when stream consistently errors before first event', () async {
+      // Arrange
+      when(() => mockRepo.watchAll())
+          .thenAnswer((_) => Stream.error(Exception('Isar Error')));
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoListProvider, (_, _) {});
+      container = _makeContainer(mockRepo);
+      container.listen(todoListProvider, (_, _) {});
 
-        // Allow the stream error and retry cycle to begin
-        await Future.microtask(() {});
+      // Allow the stream error and retry cycle to begin
+      await Future.microtask(() {});
 
-        // Assert: Riverpod 3.x StreamNotifier auto-retries indefinitely on stream
-        // errors. The observable state is AsyncLoading (retrying), not AsyncError.
-        final state = container.read(todoListProvider);
-        expect(state.isLoading, isTrue);
-      },
-    );
+      // Assert: Riverpod 3.x StreamNotifier auto-retries indefinitely on stream
+      // errors. The observable state is AsyncLoading (retrying), not AsyncError.
+      final state = container.read(todoListProvider);
+      expect(state.isLoading, isTrue);
+    });
 
-    test(
-      'retries with previous data preserved when stream throws an error after first event',
-      () async {
-        // Arrange
-        final controller = StreamController<List<Todo>>();
-        when(() => mockRepo.watchAll()).thenAnswer((_) => controller.stream);
+    test('retries with previous data preserved when stream throws an error after first event', () async {
+      // Arrange
+      final controller = StreamController<List<Todo>>();
+      when(() => mockRepo.watchAll()).thenAnswer((_) => controller.stream);
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoListProvider, (_, _) {});
+      container = _makeContainer(mockRepo);
+      container.listen(todoListProvider, (_, _) {});
 
-        controller.add(_tTodos);
-        await container.read(todoListProvider.future);
+      controller.add(_tTodos);
+      await container.read(todoListProvider.future);
 
-        // Act — error after initialization
-        controller.addError(Exception('Runtime error'));
-        await Future.microtask(() {});
+      // Act — error after initialization
+      controller.addError(Exception('Runtime error'));
+      await Future.microtask(() {});
 
-        // Assert: Riverpod 3.x StreamNotifier enters a retrying AsyncLoading state
-        // preserving the last-known data. It does NOT immediately surface AsyncError.
-        final state = container.read(todoListProvider);
-        expect(state.isLoading, isTrue);
-        expect(state.value, _tTodos); // previous data preserved during retry
+      // Assert: Riverpod 3.x StreamNotifier enters a retrying AsyncLoading state
+      // preserving the last-known data. It does NOT immediately surface AsyncError.
+      final state = container.read(todoListProvider);
+      expect(state.isLoading, isTrue);
+      expect(state.value, _tTodos); // previous data preserved during retry
 
-        await controller.close();
-      },
-    );
+      await controller.close();
+    });
   });
 
   // ---------------------------------------------------------------------------
@@ -153,9 +145,8 @@ void main() {
     });
 
     test('calls repository.add with trimmed title', () async {
-      when(
-        () => mockRepo.add(title: 'New task'),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepo.add(title: 'New task'))
+          .thenAnswer((_) async => (true, null));
       container = _makeContainer(mockRepo);
       container.listen(todoListProvider, (_, _) {});
       await container.read(todoListProvider.future);
@@ -191,27 +182,24 @@ void main() {
       },
     );
 
-    test(
-      'returns error record when repository.add fails and state remains AsyncData',
-      () async {
-        when(() => mockRepo.add(title: any(named: 'title'))).thenAnswer(
-          (_) async => (false, const DatabaseFailure('Database error')),
-        );
+    test('returns error record when repository.add fails and state remains AsyncData', () async {
+      when(() => mockRepo.add(title: any(named: 'title'))).thenAnswer(
+        (_) async => (false, const DatabaseFailure('Database error')),
+      );
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoListProvider, (_, _) {});
-        await container.read(todoListProvider.future);
+      container = _makeContainer(mockRepo);
+      container.listen(todoListProvider, (_, _) {});
+      await container.read(todoListProvider.future);
 
-        final (success, failure) = await container
-            .read(todoListProvider.notifier)
-            .addTodo('New task');
+      final (success, failure) = await container
+          .read(todoListProvider.notifier)
+          .addTodo('New task');
 
-        expect(success, isFalse);
-        expect(failure, isA<DatabaseFailure>());
-        expect(failure?.message, 'Database error');
-        expect(container.read(todoListProvider), isA<AsyncData<List<Todo>>>());
-      },
-    );
+      expect(success, isFalse);
+      expect(failure, isA<DatabaseFailure>());
+      expect(failure?.message, 'Database error');
+      expect(container.read(todoListProvider), isA<AsyncData<List<Todo>>>());
+    });
   });
 
   group('TodoList Notifier - toggleTodo()', () {
@@ -220,9 +208,8 @@ void main() {
     });
 
     test('calls repository.toggleCompleted with correct id', () async {
-      when(
-        () => mockRepo.toggleCompleted(id: _tId),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepo.toggleCompleted(id: _tId))
+          .thenAnswer((_) async => (true, null));
       container = _makeContainer(mockRepo);
       container.listen(todoListProvider, (_, _) {});
       await container.read(todoListProvider.future);
@@ -236,27 +223,24 @@ void main() {
       verify(() => mockRepo.toggleCompleted(id: _tId)).called(1);
     });
 
-    test(
-      'returns error record when repository.toggleCompleted fails and state remains AsyncData',
-      () async {
-        when(() => mockRepo.toggleCompleted(id: any(named: 'id'))).thenAnswer(
-          (_) async => (false, const DatabaseFailure('Database error')),
-        );
+    test('returns error record when repository.toggleCompleted fails and state remains AsyncData', () async {
+      when(() => mockRepo.toggleCompleted(id: any(named: 'id'))).thenAnswer(
+        (_) async => (false, const DatabaseFailure('Database error')),
+      );
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoListProvider, (_, _) {});
-        await container.read(todoListProvider.future);
+      container = _makeContainer(mockRepo);
+      container.listen(todoListProvider, (_, _) {});
+      await container.read(todoListProvider.future);
 
-        final (success, failure) = await container
-            .read(todoListProvider.notifier)
-            .toggleTodo(_tId);
+      final (success, failure) = await container
+          .read(todoListProvider.notifier)
+          .toggleTodo(_tId);
 
-        expect(success, isFalse);
-        expect(failure, isA<DatabaseFailure>());
-        expect(failure?.message, 'Database error');
-        expect(container.read(todoListProvider), isA<AsyncData<List<Todo>>>());
-      },
-    );
+      expect(success, isFalse);
+      expect(failure, isA<DatabaseFailure>());
+      expect(failure?.message, 'Database error');
+      expect(container.read(todoListProvider), isA<AsyncData<List<Todo>>>());
+    });
   });
 
   group('TodoList Notifier - deleteTodo()', () {
@@ -265,9 +249,8 @@ void main() {
     });
 
     test('calls repository.delete with correct id', () async {
-      when(
-        () => mockRepo.delete(id: _tId),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepo.delete(id: _tId))
+          .thenAnswer((_) async => (true, null));
       container = _makeContainer(mockRepo);
       container.listen(todoListProvider, (_, _) {});
       await container.read(todoListProvider.future);
@@ -281,27 +264,24 @@ void main() {
       verify(() => mockRepo.delete(id: _tId)).called(1);
     });
 
-    test(
-      'returns error record when repository.delete fails and state remains AsyncData',
-      () async {
-        when(() => mockRepo.delete(id: any(named: 'id'))).thenAnswer(
-          (_) async => (false, const DatabaseFailure('Database error')),
-        );
+    test('returns error record when repository.delete fails and state remains AsyncData', () async {
+      when(() => mockRepo.delete(id: any(named: 'id'))).thenAnswer(
+        (_) async => (false, const DatabaseFailure('Database error')),
+      );
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoListProvider, (_, _) {});
-        await container.read(todoListProvider.future);
+      container = _makeContainer(mockRepo);
+      container.listen(todoListProvider, (_, _) {});
+      await container.read(todoListProvider.future);
 
-        final (success, failure) = await container
-            .read(todoListProvider.notifier)
-            .deleteTodo(_tId);
+      final (success, failure) = await container
+          .read(todoListProvider.notifier)
+          .deleteTodo(_tId);
 
-        expect(success, isFalse);
-        expect(failure, isA<DatabaseFailure>());
-        expect(failure?.message, 'Database error');
-        expect(container.read(todoListProvider), isA<AsyncData<List<Todo>>>());
-      },
-    );
+      expect(success, isFalse);
+      expect(failure, isA<DatabaseFailure>());
+      expect(failure?.message, 'Database error');
+      expect(container.read(todoListProvider), isA<AsyncData<List<Todo>>>());
+    });
   });
 
   group('TodoList Notifier - Memory management', () {
@@ -327,9 +307,8 @@ void main() {
   group('TodoDetailNotifier Tests', () {
     test('emits AsyncData(Todo) state based on watchById(id) stream', () async {
       // Arrange
-      when(
-        () => mockRepo.watchById(_tId),
-      ).thenAnswer((_) => Stream.value(_tTodo));
+      when(() => mockRepo.watchById(_tId))
+          .thenAnswer((_) => Stream.value(_tTodo));
 
       container = _makeContainer(mockRepo);
       container.listen(todoDetailProvider(_tId), (_, _) {});
@@ -342,56 +321,47 @@ void main() {
       verify(() => mockRepo.watchById(_tId)).called(1);
     });
 
-    test(
-      'enters retrying AsyncLoading state when watchById consistently errors before first emission',
-      () async {
-        // Arrange
-        when(
-          () => mockRepo.watchById(_tId),
-        ).thenAnswer((_) => Stream.error(Exception('Database access denied')));
+    test('enters retrying AsyncLoading state when watchById consistently errors before first emission', () async {
+      // Arrange
+      when(() => mockRepo.watchById(_tId))
+          .thenAnswer((_) => Stream.error(Exception('Database access denied')));
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoDetailProvider(_tId), (_, _) {});
+      container = _makeContainer(mockRepo);
+      container.listen(todoDetailProvider(_tId), (_, _) {});
 
-        // Allow the stream error and retry cycle to begin
-        await Future.microtask(() {});
+      // Allow the stream error and retry cycle to begin
+      await Future.microtask(() {});
 
-        // Assert: Riverpod 3.x StreamNotifier auto-retries indefinitely on stream
-        // errors. The observable state is AsyncLoading (retrying), not AsyncError.
-        final state = container.read(todoDetailProvider(_tId));
-        expect(state.isLoading, isTrue);
-      },
-    );
+      // Assert: Riverpod 3.x StreamNotifier auto-retries indefinitely on stream
+      // errors. The observable state is AsyncLoading (retrying), not AsyncError.
+      final state = container.read(todoDetailProvider(_tId));
+      expect(state.isLoading, isTrue);
+    });
 
-    test(
-      'retries with previous data preserved when stream throws an error after first emission',
-      () async {
-        // Arrange
-        final controller = StreamController<Todo?>();
-        when(
-          () => mockRepo.watchById(_tId),
-        ).thenAnswer((_) => controller.stream);
+    test('retries with previous data preserved when stream throws an error after first emission', () async {
+      // Arrange
+      final controller = StreamController<Todo?>();
+      when(() => mockRepo.watchById(_tId)).thenAnswer((_) => controller.stream);
 
-        container = _makeContainer(mockRepo);
-        container.listen(todoDetailProvider(_tId), (_, _) {});
+      container = _makeContainer(mockRepo);
+      container.listen(todoDetailProvider(_tId), (_, _) {});
 
-        // Emit success, provider has AsyncData state
-        controller.add(_tTodo);
-        await container.read(todoDetailProvider(_tId).future);
+      // Emit success, provider has AsyncData state
+      controller.add(_tTodo);
+      await container.read(todoDetailProvider(_tId).future);
 
-        // Act — sudden error
-        controller.addError(Exception('Database failure while listening'));
-        await Future.microtask(() {});
+      // Act — sudden error
+      controller.addError(Exception('Database failure while listening'));
+      await Future.microtask(() {});
 
-        // Assert: Riverpod 3.x StreamNotifier enters a retrying AsyncLoading state
-        // preserving the last-known data. It does NOT immediately surface AsyncError.
-        final state = container.read(todoDetailProvider(_tId));
-        expect(state.isLoading, isTrue);
-        expect(state.value, _tTodo); // previous data preserved during retry
+      // Assert: Riverpod 3.x StreamNotifier enters a retrying AsyncLoading state
+      // preserving the last-known data. It does NOT immediately surface AsyncError.
+      final state = container.read(todoDetailProvider(_tId));
+      expect(state.isLoading, isTrue);
+      expect(state.value, _tTodo); // previous data preserved during retry
 
-        await controller.close();
-      },
-    );
+      await controller.close();
+    });
 
     test('cancels single object subscription upon dispose', () async {
       // Arrange

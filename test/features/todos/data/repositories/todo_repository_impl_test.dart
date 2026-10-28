@@ -188,9 +188,8 @@ void main() {
   group('TodoRepositoryImpl - watchById()', () {
     test('emits mapped Todo when object exists', () async {
       final controller = StreamController<TodoModel?>();
-      when(
-        () => mockCollection.watchObject(1, fireImmediately: true),
-      ).thenAnswer((_) => controller.stream);
+      when(() => mockCollection.watchObject(1, fireImmediately: true))
+          .thenAnswer((_) => controller.stream);
 
       final stream = repository.watchById(1);
 
@@ -215,9 +214,8 @@ void main() {
 
     test('emits null when object is deleted or does not exist', () async {
       final controller = StreamController<TodoModel?>();
-      when(
-        () => mockCollection.watchObject(1, fireImmediately: true),
-      ).thenAnswer((_) => controller.stream);
+      when(() => mockCollection.watchObject(1, fireImmediately: true))
+          .thenAnswer((_) => controller.stream);
 
       final stream = repository.watchById(1);
 
@@ -229,9 +227,8 @@ void main() {
 
     test('wraps stream errors into DatabaseFailure', () async {
       final controller = StreamController<TodoModel?>();
-      when(
-        () => mockCollection.watchObject(1, fireImmediately: true),
-      ).thenAnswer((_) => controller.stream);
+      when(() => mockCollection.watchObject(1, fireImmediately: true))
+          .thenAnswer((_) => controller.stream);
 
       final stream = repository.watchById(1);
 
@@ -278,9 +275,8 @@ void main() {
     });
 
     test('getAll wraps query errors into DatabaseFailure', () async {
-      when(
-        () => mockCollection.mockQuery.findAll(),
-      ).thenThrow(Exception('Find all error'));
+      when(() => mockCollection.mockQuery.findAll())
+          .thenThrow(Exception('Find all error'));
 
       expect(
         () => repository.getAll(),
@@ -301,9 +297,8 @@ void main() {
         ..isCompleted = false
         ..createdAt = DateTime(2024, 1, 1);
 
-      when(
-        () => mockCollection.mockQuery.findAll(),
-      ).thenAnswer((_) async => [model1]);
+      when(() => mockCollection.mockQuery.findAll())
+          .thenAnswer((_) async => [model1]);
 
       final result = await repository.getAll();
 

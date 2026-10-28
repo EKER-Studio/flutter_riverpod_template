@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod_boilerplate/core/errors/failure.dart';
 import 'package:flutter_riverpod_boilerplate/core/router/app_routes.dart';
@@ -86,19 +86,21 @@ void main() {
           ],
         );
 
-    return ProviderScope(
-      overrides: [todoRepositoryProvider.overrideWithValue(repository)],
-      child: MaterialApp.router(
-        routerConfig: defaultRouter,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-      ),
+    return MaterialApp.router(
+      routerConfig: defaultRouter,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
     );
   }
 
   group('TodoScreen', () {
     testWidgets('renders empty view when todos list is empty', (tester) async {
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('No tasks found'), findsOneWidget);
@@ -127,7 +129,12 @@ void main() {
         ],
       );
 
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('First task'), findsOneWidget);
@@ -149,7 +156,12 @@ void main() {
         ],
       );
 
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       final checkboxFinder = find.byType(Checkbox);
@@ -174,7 +186,12 @@ void main() {
         ],
       );
 
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Task to delete'), findsOneWidget);
@@ -216,7 +233,12 @@ void main() {
     });
 
     testWidgets('adds new todo via FAB dialog', (tester) async {
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(FloatingActionButton));
@@ -238,7 +260,12 @@ void main() {
     testWidgets('navigates to settings when settings icon is tapped', (
       tester,
     ) async {
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byIcon(Icons.settings_outlined));
@@ -260,7 +287,12 @@ void main() {
       );
       repository.failToggle = true;
 
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(Checkbox));
@@ -282,7 +314,12 @@ void main() {
       );
       repository.failDelete = true;
 
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.drag(find.byType(Dismissible), const Offset(-500.0, 0.0));
@@ -294,7 +331,12 @@ void main() {
     testWidgets('shows error snackbar when add fails', (tester) async {
       repository.failAdd = true;
 
-      await tester.pumpWidget(buildSubject());
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [todoRepositoryProvider.overrideWithValue(repository)],
+          child: buildSubject(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(FloatingActionButton));

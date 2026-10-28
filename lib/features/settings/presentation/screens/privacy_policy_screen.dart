@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../l10n/app_localizations.dart';
@@ -106,8 +106,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          l10n?.privacyPolicyIntro ??
-                              'This application stores data strictly on your local device.',
+                          l10n?.privacyPolicyIntro ?? 'This application stores data strictly on your local device.',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                             height: 1.45,
@@ -133,9 +132,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   title:
                       l10n?.privacyPolicySection2Title ??
                       'Diagnostics & Crash Reports',
-                  body:
-                      l10n?.privacyPolicySection2Body ??
-                      'Anonymous crash logs may be collected to help improve reliability.',
+                  body: l10n?.privacyPolicySection2Body ?? 'Anonymous crash logs may be collected to help improve reliability.',
                 ),
                 const SizedBox(height: 12),
                 _PrivacySectionCard(
@@ -143,9 +140,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   title:
                       l10n?.privacyPolicySection3Title ??
                       'Hardware Key Security',
-                  body:
-                      l10n?.privacyPolicySection3Body ??
-                      'Sensitive device states utilize system-native sandboxing and keychain facilities.',
+                  body: l10n?.privacyPolicySection3Body ?? 'Sensitive device states utilize system-native sandboxing and keychain facilities.',
                 ),
                 const SizedBox(height: 12),
                 _PrivacySectionCard(
@@ -153,9 +148,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   title:
                       l10n?.privacyPolicySection4Title ??
                       'Complete Data Control',
-                  body:
-                      l10n?.privacyPolicySection4Body ??
-                      'You retain full control over your data. You can delete or reset application data at any time.',
+                  body: l10n?.privacyPolicySection4Body ?? 'You retain full control over your data. You can delete or reset application data at any time.',
                 ),
                 const SizedBox(height: 12),
                 Card(
@@ -190,8 +183,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          l10n?.privacyPolicyContactBody ??
-                              'For inquiries or privacy feedback, reach out to our team:',
+                          l10n?.privacyPolicyContactBody ?? 'For inquiries or privacy feedback, reach out to our team:',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                             height: 1.4,

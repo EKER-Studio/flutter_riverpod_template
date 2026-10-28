@@ -36,9 +36,8 @@ void main() {
   group('TodoDetail Notifier', () {
     test('build(id) subscribes to watchById and emits initial value', () async {
       final streamController = StreamController<Todo?>();
-      when(
-        () => mockRepo.watchById(42),
-      ).thenAnswer((_) => streamController.stream);
+      when(() => mockRepo.watchById(42))
+          .thenAnswer((_) => streamController.stream);
 
       final provider = todoDetailProvider(42);
       final listener = Listener<AsyncValue<Todo?>>();
@@ -57,9 +56,8 @@ void main() {
 
     test('emits null when watched item does not exist or is deleted', () async {
       final streamController = StreamController<Todo?>();
-      when(
-        () => mockRepo.watchById(42),
-      ).thenAnswer((_) => streamController.stream);
+      when(() => mockRepo.watchById(42))
+          .thenAnswer((_) => streamController.stream);
 
       final provider = todoDetailProvider(42);
       container.listen(provider, (_, _) {}, fireImmediately: true);
@@ -76,9 +74,8 @@ void main() {
       'enters retrying AsyncLoading state on stream error before initial data',
       () async {
         final streamController = StreamController<Todo?>();
-        when(
-          () => mockRepo.watchById(42),
-        ).thenAnswer((_) => streamController.stream);
+        when(() => mockRepo.watchById(42))
+            .thenAnswer((_) => streamController.stream);
 
         final provider = todoDetailProvider(42);
         container.listen(provider, (_, _) {}, fireImmediately: true);
@@ -98,9 +95,8 @@ void main() {
       'retries preserving previous data when stream errors after initial event',
       () async {
         final streamController = StreamController<Todo?>();
-        when(
-          () => mockRepo.watchById(42),
-        ).thenAnswer((_) => streamController.stream);
+        when(() => mockRepo.watchById(42))
+            .thenAnswer((_) => streamController.stream);
 
         final provider = todoDetailProvider(42);
         container.listen(provider, (_, _) {}, fireImmediately: true);

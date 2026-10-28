@@ -36,18 +36,16 @@ void main() {
     mockIsar = MockIsar();
     mockCollection = MockIsarCollection();
 
-    when(
-      () => mockIsar.collection<UserPreferencesModel>(),
-    ).thenReturn(mockCollection);
+    when(() => mockIsar.collection<UserPreferencesModel>())
+        .thenReturn(mockCollection);
 
     repository = UserPreferencesRepositoryImpl(mockIsar);
   });
 
   group('UserPreferencesRepositoryImpl - get()', () {
     test('returns UserPreferences.defaults() when model is null', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => null);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => null);
 
       final result = await repository.get();
 
@@ -60,9 +58,8 @@ void main() {
         ..themeMode = 'dark'
         ..isNotificationsEnabled = false;
 
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => model);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => model);
 
       final result = await repository.get();
 
@@ -71,9 +68,8 @@ void main() {
     });
 
     test('throws DatabaseFailure on database error', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenThrow(Exception('Read failure'));
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenThrow(Exception('Read failure'));
 
       expect(
         () => repository.get(),
@@ -168,9 +164,8 @@ void main() {
 
   group('UserPreferencesRepositoryImpl - updateThemeMode()', () {
     test('creates new model if absent and updates themeMode to dark', () async {
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => null);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => null);
       when(() => mockCollection.put(any())).thenAnswer((_) async => 0);
 
       final (success, failure) = await repository.updateThemeMode(
@@ -188,9 +183,8 @@ void main() {
         ..themeMode = 'dark'
         ..isNotificationsEnabled = true;
 
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => existing);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => existing);
       when(() => mockCollection.put(any())).thenAnswer((_) async => 0);
 
       final (success, failure) = await repository.updateThemeMode(
@@ -232,9 +226,8 @@ void main() {
     test(
       'creates new model if absent and updates isNotificationsEnabled',
       () async {
-        when(
-          () => mockCollection.get(userPreferencesSingletonId),
-        ).thenAnswer((_) async => null);
+        when(() => mockCollection.get(userPreferencesSingletonId))
+            .thenAnswer((_) async => null);
         when(() => mockCollection.put(any())).thenAnswer((_) async => 0);
 
         final (success, failure) = await repository.updateNotificationsEnabled(
@@ -253,9 +246,8 @@ void main() {
         ..themeMode = 'system'
         ..isNotificationsEnabled = false;
 
-      when(
-        () => mockCollection.get(userPreferencesSingletonId),
-      ).thenAnswer((_) async => existing);
+      when(() => mockCollection.get(userPreferencesSingletonId))
+          .thenAnswer((_) async => existing);
       when(() => mockCollection.put(any())).thenAnswer((_) async => 0);
 
       final (success, failure) = await repository.updateNotificationsEnabled(

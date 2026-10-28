@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod_boilerplate/core/presentation/widgets/app_startup_widget.dart';
 import 'package:flutter_riverpod_boilerplate/core/providers/app_startup_provider.dart';

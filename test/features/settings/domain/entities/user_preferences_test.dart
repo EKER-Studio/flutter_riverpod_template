@@ -3,15 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('UserPreferences', () {
-    test(
-      'defaults() creates preferences with system theme and notifications enabled',
-      () {
-        final prefs = UserPreferences.defaults();
+    test('defaults() creates preferences with system theme and notifications enabled', () {
+      final prefs = UserPreferences.defaults();
 
-        expect(prefs.themeMode, UserThemeMode.system);
-        expect(prefs.isNotificationsEnabled, isTrue);
-      },
-    );
+      expect(prefs.themeMode, UserThemeMode.system);
+      expect(prefs.isNotificationsEnabled, isTrue);
+    });
 
     test(
       'copyWith updates specified fields and preserves unprovided fields',

@@ -4,7 +4,7 @@ library;
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,9 +52,8 @@ void main() {
         ProviderScope(
           overrides: [
             todoRepositoryProvider.overrideWithValue(repository),
-            todoDetailProvider(
-              1,
-            ).overrideWith(() => LoadingTodoDetailNotifier()),
+            todoDetailProvider(1)
+                .overrideWith(() => LoadingTodoDetailNotifier()),
           ],
           child: const MaterialApp(
             locale: Locale('en'),

@@ -38,9 +38,8 @@ void main() {
 
   group('UserPreferencesNotifier - build()', () {
     test('returns preferences from the first stream event', () async {
-      when(
-        () => mockRepo.watch(),
-      ).thenAnswer((_) => Stream.value(_preferences));
+      when(() => mockRepo.watch())
+          .thenAnswer((_) => Stream.value(_preferences));
 
       container = _makeContainer(mockRepo);
       container.listen(userPreferencesProvider, (_, _) {});
@@ -76,38 +75,32 @@ void main() {
       await controller.close();
     });
 
-    test(
-      'enters retrying AsyncLoading state when stream consistently errors before first event',
-      () async {
-        when(
-          () => mockRepo.watch(),
-        ).thenAnswer((_) => Stream.error(Exception('Isar Error')));
+    test('enters retrying AsyncLoading state when stream consistently errors before first event', () async {
+      when(() => mockRepo.watch())
+          .thenAnswer((_) => Stream.error(Exception('Isar Error')));
 
-        container = _makeContainer(mockRepo);
-        container.listen(userPreferencesProvider, (_, _) {});
+      container = _makeContainer(mockRepo);
+      container.listen(userPreferencesProvider, (_, _) {});
 
-        // Allow the stream error and retry cycle to begin
-        await Future.microtask(() {});
+      // Allow the stream error and retry cycle to begin
+      await Future.microtask(() {});
 
-        // Assert: Riverpod 3.x StreamNotifier auto-retries indefinitely on stream
-        // errors. The observable state is AsyncLoading (retrying), not AsyncError.
-        final state = container.read(userPreferencesProvider);
-        expect(state.isLoading, isTrue);
-      },
-    );
+      // Assert: Riverpod 3.x StreamNotifier auto-retries indefinitely on stream
+      // errors. The observable state is AsyncLoading (retrying), not AsyncError.
+      final state = container.read(userPreferencesProvider);
+      expect(state.isLoading, isTrue);
+    });
   });
 
   group('UserPreferencesNotifier - updates', () {
     setUp(() {
-      when(
-        () => mockRepo.watch(),
-      ).thenAnswer((_) => Stream.value(_preferences));
+      when(() => mockRepo.watch())
+          .thenAnswer((_) => Stream.value(_preferences));
     });
 
     test('calls repository.updateThemeMode with selected mode', () async {
-      when(
-        () => mockRepo.updateThemeMode(UserThemeMode.dark),
-      ).thenAnswer((_) async => (true, null));
+      when(() => mockRepo.updateThemeMode(UserThemeMode.dark))
+          .thenAnswer((_) async => (true, null));
 
       container = _makeContainer(mockRepo);
       container.listen(userPreferencesProvider, (_, _) {});
@@ -125,9 +118,8 @@ void main() {
     test(
       'calls repository.updateNotificationsEnabled with selected value',
       () async {
-        when(
-          () => mockRepo.updateNotificationsEnabled(false),
-        ).thenAnswer((_) async => (true, null));
+        when(() => mockRepo.updateNotificationsEnabled(false))
+            .thenAnswer((_) async => (true, null));
 
         container = _makeContainer(mockRepo);
         container.listen(userPreferencesProvider, (_, _) {});
@@ -143,30 +135,27 @@ void main() {
       },
     );
 
-    test(
-      'returns error record when updateThemeMode fails and state remains AsyncData',
-      () async {
-        when(() => mockRepo.updateThemeMode(UserThemeMode.light)).thenAnswer(
-          (_) async => (false, const DatabaseFailure('Database error')),
-        );
+    test('returns error record when updateThemeMode fails and state remains AsyncData', () async {
+      when(() => mockRepo.updateThemeMode(UserThemeMode.light)).thenAnswer(
+        (_) async => (false, const DatabaseFailure('Database error')),
+      );
 
-        container = _makeContainer(mockRepo);
-        container.listen(userPreferencesProvider, (_, _) {});
-        await container.read(userPreferencesProvider.future);
+      container = _makeContainer(mockRepo);
+      container.listen(userPreferencesProvider, (_, _) {});
+      await container.read(userPreferencesProvider.future);
 
-        final (success, failure) = await container
-            .read(userPreferencesProvider.notifier)
-            .updateThemeMode(UserThemeMode.light);
+      final (success, failure) = await container
+          .read(userPreferencesProvider.notifier)
+          .updateThemeMode(UserThemeMode.light);
 
-        expect(success, isFalse);
-        expect(failure, isA<DatabaseFailure>());
-        expect(failure?.message, 'Database error');
-        expect(
-          container.read(userPreferencesProvider),
-          isA<AsyncData<UserPreferences>>(),
-        );
-      },
-    );
+      expect(success, isFalse);
+      expect(failure, isA<DatabaseFailure>());
+      expect(failure?.message, 'Database error');
+      expect(
+        container.read(userPreferencesProvider),
+        isA<AsyncData<UserPreferences>>(),
+      );
+    });
   });
 
   group('UserPreferencesNotifier - Memory management', () {

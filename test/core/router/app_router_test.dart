@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod_boilerplate/core/router/app_router.dart';
 import 'package:flutter_riverpod_boilerplate/core/router/app_routes.dart';
@@ -28,22 +28,27 @@ void main() {
     fakeUserPreferencesRepository.dispose();
   });
 
-  Widget createTestApp({String? initialLocation}) {
-    return ProviderScope(
-      overrides: [
-        todoRepositoryProvider.overrideWithValue(fakeTodoRepository),
-        userPreferencesRepositoryProvider.overrideWithValue(
-          fakeUserPreferencesRepository,
+  Future<void> pumpTestApp(
+    WidgetTester tester, {
+    String? initialLocation,
+  }) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          todoRepositoryProvider.overrideWithValue(fakeTodoRepository),
+          userPreferencesRepositoryProvider.overrideWithValue(
+            fakeUserPreferencesRepository,
+          ),
+        ],
+        child: Consumer(
+          builder: (context, ref, _) {
+            final router = ref.watch(appRouterProvider);
+            if (initialLocation != null) {
+              router.go(initialLocation);
+            }
+            return MaterialApp.router(routerConfig: router);
+          },
         ),
-      ],
-      child: Consumer(
-        builder: (context, ref, _) {
-          final router = ref.watch(appRouterProvider);
-          if (initialLocation != null) {
-            router.go(initialLocation);
-          }
-          return MaterialApp.router(routerConfig: router);
-        },
       ),
     );
   }
@@ -59,7 +64,7 @@ void main() {
     });
 
     testWidgets('Renders TodoScreen on initial "/" route', (tester) async {
-      await tester.pumpWidget(createTestApp());
+      await pumpTestApp(tester);
       await tester.pumpAndSettle();
 
       expect(find.byType(TodoScreen), findsOneWidget);
@@ -68,7 +73,7 @@ void main() {
     testWidgets('Navigates to SettingsScreen on "/settings" route', (
       tester,
     ) async {
-      await tester.pumpWidget(createTestApp(initialLocation: '/settings'));
+      await pumpTestApp(tester, initialLocation: '/settings');
       await tester.pumpAndSettle();
 
       expect(find.byType(SettingsScreen), findsOneWidget);
@@ -77,9 +82,7 @@ void main() {
     testWidgets('Navigates to LicensesScreen on "/settings/licenses" route', (
       tester,
     ) async {
-      await tester.pumpWidget(
-        createTestApp(initialLocation: '/settings/licenses'),
-      );
+      await pumpTestApp(tester, initialLocation: '/settings/licenses');
       await tester.pump();
 
       expect(find.byType(LicensesScreen), findsOneWidget);
@@ -88,9 +91,7 @@ void main() {
     testWidgets(
       'Navigates to PrivacyPolicyScreen on "/settings/privacy-policy" route',
       (tester) async {
-        await tester.pumpWidget(
-          createTestApp(initialLocation: '/settings/privacy-policy'),
-        );
+        await pumpTestApp(tester, initialLocation: '/settings/privacy-policy');
         await tester.pumpAndSettle();
 
         expect(find.byType(PrivacyPolicyScreen), findsOneWidget);
@@ -106,16 +107,14 @@ void main() {
       final todos = await fakeTodoRepository.watchAll().first;
       final todoId = todos.first.id;
 
-      await tester.pumpWidget(createTestApp(initialLocation: '/todos/$todoId'));
+      await pumpTestApp(tester, initialLocation: '/todos/$todoId');
       await tester.pumpAndSettle();
 
       expect(find.byType(TodoDetailScreen), findsOneWidget);
     });
 
     testWidgets('Renders error screen on unknown route', (tester) async {
-      await tester.pumpWidget(
-        createTestApp(initialLocation: '/unknown-route-404'),
-      );
+      await pumpTestApp(tester, initialLocation: '/unknown-route-404');
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Page not found'), findsOneWidget);
