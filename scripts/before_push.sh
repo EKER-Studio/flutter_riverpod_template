@@ -81,9 +81,9 @@ log_success "Codebase formatting aligns with style specifications."
 # ------------------------------------------------------------------------------
 log_step "5" "Executing static analysis (Linter)..."
 # ------------------------------------------------------------------------------
-# Evaluates project architecture against analysis_options.yaml rules
+# Evaluates project architecture against analysis_options.yaml rules.
+# riverpod_lint rules run through `flutter analyze` (see analysis_options.yaml).
 flutter analyze
-dart run custom_lint
 log_success "Static analysis passed with zero warnings or errors."
 
 # ------------------------------------------------------------------------------

@@ -8,10 +8,10 @@
 # Activates recommended lints for Flutter apps (inherits from package:lints/recommended.yaml)
 include: package:flutter_lints/flutter.yaml
 
-analyzer:
-  plugins:
-    - custom_lint
+plugins:
+  riverpod_lint: 3.2.0
 
+analyzer:
   errors:
     analysis_options_deprecated_plugins: ignore
     unused_import: error
@@ -46,7 +46,6 @@ linter:
     - no_adjacent_strings_in_list
     - unnecessary_statements
     - throw_in_finally
-    - unnecessary_await_in_return
     - prefer_void_to_null
     - noop_primitive_operations
 
