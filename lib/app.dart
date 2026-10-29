@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod_boilerplate/l10n/app_localizations.dart';
+import 'package:flutter_riverpod_boilerplate/l10n/localizations.dart';
 
 import 'features/settings/domain/entities/user_preferences.dart';
 import 'features/settings/presentation/providers/user_preferences_notifier.dart';
@@ -24,10 +24,10 @@ class App extends ConsumerWidget {
     return MaterialApp.router(
       routerConfig: router,
       onGenerateTitle: (context) {
-        final title = AppLocalizations.of(context)?.appTitle ?? 'Todo Flow';
+        final title = AppLocalizations.of(context).appTitle;
         return kDebugMode ? '$title (Dev)' : title;
       },
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

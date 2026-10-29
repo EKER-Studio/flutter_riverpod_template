@@ -41,7 +41,7 @@ class ThemeSelectionDialog extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return SimpleDialog(
-      title: Text(l10n?.theme ?? 'Theme'),
+      title: Text(l10n.theme),
       children: [
         RadioGroup<UserThemeMode>(
           groupValue: currentMode,

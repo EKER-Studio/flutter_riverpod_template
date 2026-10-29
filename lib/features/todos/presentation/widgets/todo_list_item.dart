@@ -61,10 +61,8 @@ class TodoListItem extends StatelessWidget {
             },
         leading: Semantics(
           label: todo.isCompleted
-              ? (l10n?.markAsNotDone(todo.title) ??
-                    'Mark "${todo.title}" as not done')
-              : (l10n?.markAsDone(todo.title) ??
-                    'Mark "${todo.title}" as done'),
+              ? (l10n.markAsNotDone(todo.title))
+              : (l10n.markAsDone(todo.title)),
           child: Checkbox(
             value: todo.isCompleted,
             onChanged: (_) => onToggle(),

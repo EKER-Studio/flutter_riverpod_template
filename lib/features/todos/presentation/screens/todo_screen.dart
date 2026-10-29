@@ -24,10 +24,10 @@ class TodoScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n?.appTitle ?? 'Todo Flow'),
+        title: Text(l10n.appTitle),
         actions: [
           IconButton(
-            tooltip: l10n?.settingsTooltip ?? 'Settings',
+            tooltip: l10n.settingsTooltip,
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => context.pushNamed(AppRoute.settings.name),
           ),
@@ -42,7 +42,7 @@ class TodoScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  l10n?.failedToLoadTasks ?? 'Failed to load tasks',
+                  l10n.failedToLoadTasks,
                   style: Theme.of(context).textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -55,7 +55,7 @@ class TodoScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: () => ref.invalidate(todoListProvider),
-                  child: Text(l10n?.tryAgain ?? 'Try again'),
+                  child: Text(l10n.tryAgain),
                 ),
               ],
             ),
@@ -74,13 +74,12 @@ class TodoScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    l10n?.noTasksFound ?? 'No tasks found',
+                    l10n.noTasksFound,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    l10n?.addFirstTaskDescription ??
-                        'Add your first task using the button below',
+                    l10n.addFirstTaskDescription,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -106,9 +105,7 @@ class TodoScreen extends ConsumerWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          failure?.userMessage ??
-                              (l10n?.failedToToggleTask ??
-                                  'Failed to toggle task'),
+                          failure?.userMessage ?? (l10n.failedToToggleTask),
                         ),
                       ),
                     );
@@ -123,18 +120,14 @@ class TodoScreen extends ConsumerWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          failure?.userMessage ??
-                              (l10n?.failedToDeleteTask ??
-                                  'Failed to delete task'),
+                          failure?.userMessage ?? (l10n.failedToDeleteTask),
                         ),
                       ),
                     );
                   } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(l10n?.taskDeleted ?? 'Task deleted'),
-                      ),
-                    );
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text(l10n.taskDeleted)));
                   }
                 },
               );
@@ -150,10 +143,7 @@ class TodoScreen extends ConsumerWidget {
           if (!success && context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(
-                  failure?.userMessage ??
-                      (l10n?.failedToAddTask ?? 'Failed to add task'),
-                ),
+                content: Text(failure?.userMessage ?? (l10n.failedToAddTask)),
               ),
             );
           }

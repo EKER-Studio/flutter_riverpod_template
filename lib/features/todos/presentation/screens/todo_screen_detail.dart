@@ -24,7 +24,7 @@ class TodoDetailScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n?.taskDetailsTitle ?? 'Task Details')),
+      appBar: AppBar(title: Text(l10n.taskDetailsTitle)),
       body: todoAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(
@@ -34,7 +34,7 @@ class TodoDetailScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  l10n?.genericError ?? 'An error occurred',
+                  l10n.genericError,
                   style: Theme.of(context).textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -47,7 +47,7 @@ class TodoDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: () => ref.invalidate(todoDetailProvider(todoId)),
-                  child: Text(l10n?.tryAgain ?? 'Try again'),
+                  child: Text(l10n.tryAgain),
                 ),
               ],
             ),
@@ -57,7 +57,7 @@ class TodoDetailScreen extends ConsumerWidget {
           if (todo == null) {
             return Center(
               child: Text(
-                l10n?.taskNotFound ?? 'Task not found.',
+                l10n.taskNotFound,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             );
@@ -80,16 +80,16 @@ class TodoDetailScreen extends ConsumerWidget {
                 iconColor: todo.isCompleted
                     ? Theme.of(context).colorScheme.primary
                     : Theme.of(context).colorScheme.onSurfaceVariant,
-                label: l10n?.statusLabel ?? 'Status',
+                label: l10n.statusLabel,
                 value: todo.isCompleted
-                    ? (l10n?.statusCompleted ?? 'Completed')
-                    : (l10n?.statusInProgress ?? 'In progress'),
+                    ? (l10n.statusCompleted)
+                    : (l10n.statusInProgress),
               ),
               const Divider(height: 32),
               _buildDetailRow(
                 context,
                 icon: Icons.calendar_today,
-                label: l10n?.createdAtLabel ?? 'Created at',
+                label: l10n.createdAtLabel,
                 value: formatTodoDate(todo.createdAt),
               ),
             ],

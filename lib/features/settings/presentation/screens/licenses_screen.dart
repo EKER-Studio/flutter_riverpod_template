@@ -70,7 +70,7 @@ class _LicensesScreenState extends State<LicensesScreen> {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n?.licenses ?? 'Licenses')),
+      appBar: AppBar(title: Text(l10n.licenses)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -88,9 +88,7 @@ class _LicensesScreenState extends State<LicensesScreen> {
                   return Center(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
-                      child: Text(
-                        l10n?.errorDatabase ?? 'Failed to load licenses',
-                      ),
+                      child: Text(l10n.errorDatabase),
                     ),
                   );
                 }

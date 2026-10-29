@@ -61,12 +61,7 @@ GoRouter appRouter(Ref ref) {
     errorBuilder: (BuildContext context, GoRouterState state) {
       final l10n = AppLocalizations.of(context);
       return Scaffold(
-        body: Center(
-          child: Text(
-            l10n?.pageNotFound(state.uri.toString()) ??
-                'Page not found: ${state.uri}',
-          ),
-        ),
+        body: Center(child: Text(l10n.pageNotFound(state.uri.toString()))),
       );
     },
   );

@@ -32,14 +32,14 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n?.settingsTitle ?? 'Settings')),
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: preferencesAsync.when(
         loading: () => const AppLoadingIndicator(),
         error: (error, _) => AppErrorView(
-          message: error is Failure && l10n != null
+          message: error is Failure
               ? error.toUserMessage(l10n)
               : error.toString(),
-          retryLabel: l10n?.tryAgain ?? 'Try again',
+          retryLabel: l10n.tryAgain,
           onRetry: () => ref.invalidate(userPreferencesProvider),
         ),
         data: (preferences) => Center(
@@ -48,10 +48,10 @@ class SettingsScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               children: [
-                SectionHeader(label: l10n?.appearance ?? 'Appearance'),
+                SectionHeader(label: l10n.appearance),
                 CustomSettingsTile(
                   icon: Icons.palette_outlined,
-                  title: l10n?.theme ?? 'Theme',
+                  title: l10n.theme,
                   valueText: _themeLabel(l10n, preferences.themeMode),
                   onTap: () =>
                       _showThemePicker(context, ref, preferences.themeMode),
@@ -59,10 +59,8 @@ class SettingsScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 CustomSettingsToggle(
                   icon: Icons.notifications_outlined,
-                  title: l10n?.notifications ?? 'Notifications',
-                  subtitle:
-                      l10n?.receivePushNotifications ??
-                      'Receive push notifications',
+                  title: l10n.notifications,
+                  subtitle: l10n.receivePushNotifications,
                   value: preferences.isNotificationsEnabled,
                   onChanged: (value) async {
                     final (success, failure) = await ref
@@ -71,24 +69,23 @@ class SettingsScreen extends ConsumerWidget {
                     if (!success && context.mounted) {
                       AppSnackBar.show(
                         context,
-                        message: failure != null && l10n != null
+                        message: failure != null
                             ? failure.toUserMessage(l10n)
-                            : (l10n?.failedToUpdatePreferences ??
-                                  'Failed to update preferences'),
+                            : (l10n.failedToUpdatePreferences),
                         type: SnackBarType.error,
                       );
                     }
                   },
                 ),
                 const SizedBox(height: 12),
-                SectionHeader(label: l10n?.about ?? 'About'),
+                SectionHeader(label: l10n.about),
                 FutureBuilder<PackageInfo>(
                   future: PackageInfo.fromPlatform(),
                   builder: (context, snapshot) {
                     final version = snapshot.data?.version ?? '1.0.0';
                     return CustomSettingsTile(
                       icon: Icons.info_outline,
-                      title: l10n?.version ?? 'Version',
+                      title: l10n.version,
                       valueText: 'v$version',
                       showChevron: false,
                     );
@@ -96,17 +93,17 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 CustomSettingsTile(
                   icon: Icons.policy_outlined,
-                  title: l10n?.privacyPolicy ?? 'Privacy Policy',
+                  title: l10n.privacyPolicy,
                   onTap: () => context.go('/settings/privacy-policy'),
                 ),
                 CustomSettingsTile(
                   icon: Icons.code_rounded,
-                  title: l10n?.licenses ?? 'Licenses',
+                  title: l10n.licenses,
                   onTap: () => context.go('/settings/licenses'),
                 ),
                 CustomSettingsTile(
                   icon: Icons.star_outline_rounded,
-                  title: l10n?.rateApp ?? 'Rate App',
+                  title: l10n.rateApp,
                   onTap: () => _rateApp(context),
                 ),
                 const SizedBox(height: 24),
@@ -140,13 +137,13 @@ class SettingsScreen extends ConsumerWidget {
         if (!webLaunched && context.mounted) {
           AppSnackBar.show(
             context,
-            message: l10n?.couldNotOpenStore ?? 'Could not open app store',
+            message: l10n.couldNotOpenStore,
             type: SnackBarType.error,
           );
         }
       }
     } catch (error, stack) {
-      AppCrashReporter.recordError(
+      await AppCrashReporter.recordError(
         error,
         stack,
         reason: 'Failed to launch app store review URL',
@@ -155,7 +152,7 @@ class SettingsScreen extends ConsumerWidget {
       if (context.mounted) {
         AppSnackBar.show(
           context,
-          message: l10n?.couldNotOpenStore ?? 'Could not open app store',
+          message: l10n.couldNotOpenStore,
           type: SnackBarType.error,
         );
       }
@@ -178,10 +175,9 @@ class SettingsScreen extends ConsumerWidget {
           final l10n = AppLocalizations.of(context);
           AppSnackBar.show(
             context,
-            message: failure != null && l10n != null
+            message: failure != null
                 ? failure.toUserMessage(l10n)
-                : (l10n?.failedToUpdateThemeMode ??
-                      'Failed to update theme mode'),
+                : (l10n.failedToUpdateThemeMode),
             type: SnackBarType.error,
           );
         }

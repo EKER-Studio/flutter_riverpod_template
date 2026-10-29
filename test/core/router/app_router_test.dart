@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod_boilerplate/core/router/app_router.dart';
+import 'package:flutter_riverpod_boilerplate/l10n/localizations.dart';
 import 'package:flutter_riverpod_boilerplate/core/router/app_routes.dart';
 import 'package:flutter_riverpod_boilerplate/features/settings/data/providers/user_preferences_repository_provider.dart';
 import 'package:flutter_riverpod_boilerplate/features/settings/presentation/screens/licenses_screen.dart';
@@ -46,7 +47,11 @@ void main() {
             if (initialLocation != null) {
               router.go(initialLocation);
             }
-            return MaterialApp.router(routerConfig: router);
+            return MaterialApp.router(
+              routerConfig: router,
+              localizationsDelegates: appLocalizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+            );
           },
         ),
       ),

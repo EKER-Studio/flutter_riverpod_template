@@ -28,7 +28,7 @@ class AddTodoFab extends StatelessWidget {
     return FloatingActionButton.extended(
       onPressed: () => _showAddDialog(context),
       icon: const Icon(Icons.add),
-      label: Text(l10n?.addTaskButton ?? 'Add Task'),
+      label: Text(l10n.addTaskButton),
     );
   }
 }
@@ -61,7 +61,7 @@ class _AddTodoDialogState extends State<_AddTodoDialog> {
     final l10n = AppLocalizations.of(context);
 
     return AlertDialog(
-      title: Text(l10n?.newTaskDialogTitle ?? 'New Task'),
+      title: Text(l10n.newTaskDialogTitle),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -69,12 +69,12 @@ class _AddTodoDialogState extends State<_AddTodoDialog> {
             controller: _controller,
             autofocus: true,
             decoration: InputDecoration(
-              labelText: l10n?.taskTitleLabel ?? 'Title',
-              hintText: l10n?.taskTitleHint ?? 'E.g. Buy milk',
+              labelText: l10n.taskTitleLabel,
+              hintText: l10n.taskTitleHint,
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return l10n?.titleCannotBeEmpty ?? 'Title cannot be empty';
+                return l10n.titleCannotBeEmpty;
               }
               return null;
             },
@@ -85,9 +85,9 @@ class _AddTodoDialogState extends State<_AddTodoDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n?.cancelButton ?? 'Cancel'),
+          child: Text(l10n.cancelButton),
         ),
-        FilledButton(onPressed: _submit, child: Text(l10n?.addButton ?? 'Add')),
+        FilledButton(onPressed: _submit, child: Text(l10n.addButton)),
       ],
     );
   }
