@@ -44,7 +44,7 @@ final class IsarDbProvider
   }
 }
 
-String _$isarDbHash() => r'03d3b50ad77f93c6796506e7248504a3a8a0d9c0';
+String _$isarDbHash() => r'cfd213dfeb373fc8e49ab6a2a8fc447d2af896aa';
 
 /// Provides the synchronous [Isar] database instance for repositories.
 ///
