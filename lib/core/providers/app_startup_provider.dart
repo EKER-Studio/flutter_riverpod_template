@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'app_startup_tasks_provider.dart';
 import 'isar_provider.dart';
 
 part 'app_startup_provider.g.dart';
@@ -11,4 +12,7 @@ part 'app_startup_provider.g.dart';
 @Riverpod(keepAlive: true)
 Future<void> appStartup(Ref ref) async {
   await ref.watch(isarDbProvider.future);
+  for (final task in ref.read(appStartupTasksProvider)) {
+    await task();
+  }
 }
