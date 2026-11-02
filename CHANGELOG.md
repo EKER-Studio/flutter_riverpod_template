@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-11-02
+
+### Release v1.5.0 — Flutter 3.50 Alignment, Architecture Gates & Core Resilience
+
+Milestone release aligning the template with Flutter 3.50.0 / Dart 3.14.0, migrating to `material_ui` and native `riverpod_lint`, adding automated architecture boundary and coverage gates, and hardening Isar persistence, cryptography, and agent skills.
+
+Compare: [`v1.4.0...v1.5.0`](https://github.com/EKER-Studio/flutter_riverpod_template/compare/v1.4.0...v1.5.0)
+
+#### 🚀 Highlights & Features
+
+* **Toolchain, Dependencies & Linter Migration:**
+  * Bumped Flutter to `3.50.0`, Dart SDK constraint to `^3.14.0`, Gradle to `9.5.0`, AGP to `9.3.1`, and Kotlin to `2.4.20`.
+  * Updated core packages (`flutter_riverpod: ^3.2.0`, `isar_community: 3.4.1`, `package_info_plus: ^10.2.1`, `riverpod_lint: ^3.2.0`).
+  * Migrated `package:flutter/material.dart` imports to `package:material_ui/material_ui.dart` and moved `riverpod_lint` to the native analyzer plugin (removing `custom_lint`).
+  * Enabled `nullable-getter: false` in `l10n.yaml` with centralized `appLocalizationsDelegates` (`lib/l10n/localizations.dart`) and promoted `dead_code` to `error` alongside `unawaited_futures` and `close_sinks`.
+
+* **Architecture Gates, Coverage & CI Hardening:**
+  * Added `scripts/check_boundaries.sh` to enforce Clean Architecture layer isolation and prohibit raw color literals outside `theme/`.
+  * Added `scripts/coverage.sh` for filtered `lcov.info` reporting (excluding `*.g.dart` and `app_localizations*.dart`) with configurable `COVERAGE_MIN` threshold and GitHub Step Summary output.
+  * Updated `scripts/before_push.sh` (`dart format --set-exit-if-changed` + boundary check) and hardened `.github/workflows/ci.yml` with `permissions: contents: read` and `concurrency` cancellation.
+
+* **Core Resilience, Security & Isar Hardening:**
+  * Upgraded `FieldCipher` with HKDF-SHA256 key separation (`encKey` and `macKey` derived with distinct `info` contexts).
+  * Added `redactPaths` to `AppCrashReporter` to scrub Unix, home, `file://`, and Windows paths from on-device crash logs.
+  * Added `CancellationToken` (`OperationCancelledException`) and `PlatformDetector` (`NativePlatformDetector`) utilities.
+  * Added `appStartupTasksProvider` for decoupled feature pre-warming, `compactOnLaunch` + corrupted DB backup/recovery in `isarDbProvider`, and `test/core/providers/isar_schema_evolution_test.dart`.
+
+* **Theme, Layout & Agent Tooling:**
+  * Refined `AppTheme` button `minimumSize` (`Size(64, 48)`), added brightness-aware `AppBarTheme`, and expanded `AppLayoutTokens` (`space4`–`space32`, `fabClearance`, `wideSingleColumnContentMaxWidth`, `filterRailWidth`).
+  * Migrated legacy audit prompts to auto-discovered `.agents/skills/` and vendored official Flutter agent skills.
+
 ## [1.4.0] - 2026-09-30
 
 ### Release v1.4.0 — Android 15 Alignment, Store Rating & Modular DX Tooling
