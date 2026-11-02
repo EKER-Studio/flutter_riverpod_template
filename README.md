@@ -1,8 +1,8 @@
-# 🚀 Flutter GitHub Template — Clean Architecture, Riverpod 3.x & Isar Community (v1.4.0)
+# 🚀 Flutter GitHub Template — Clean Architecture, Riverpod 3.x & Isar Community (v1.5.0)
 
-[![Release](https://img.shields.io/badge/Release-v1.4.0-blue.svg)](CHANGELOG.md)
-[![Flutter](https://img.shields.io/badge/Flutter-3.47+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Release](https://img.shields.io/badge/Release-v1.5.0-blue.svg)](CHANGELOG.md)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![State](https://img.shields.io/badge/State-Riverpod_3.x-0553B1)](https://riverpod.dev)
 [![Database](https://img.shields.io/badge/Database-Isar_Community-00B4D8)](https://isar-community.dev)
 [![Routing](https://img.shields.io/badge/Routing-GoRouter-teal)](https://pub.dev/packages/go_router)
@@ -50,9 +50,10 @@ Ultra-fast, offline-first local database providing reactive queries and watch st
 ### 🛡️ Core Resilience & Security
 - **Bootstrap & Error Handling**: Robust edge-to-edge startup with system UI overlay configuration, platform dispatcher error hooks, and `AppInitializationErrorScreen` fallback.
 - **Global Diagnostics**: `AppProviderObserver` logging state transitions and unhandled errors across all Riverpod providers.
-- **Rotating Crash Log**: On-device crash reporting (`crash_log.txt`, 1 MB limit) managed by `AppCrashReporter`.
-- **Typography Guards**: Clamped `textScaler` between `0.85` and `2.0` in `lib/app.dart` preventing UI distortion from extreme system accessibility settings.
-- **Data Encryption**: `FieldCipher` utility (`lib/core/utils/field_cipher.dart`) implementing AES-256-CBC + HMAC-SHA256 Encrypt-then-MAC with constant-time verification.
+- **Rotating Crash Log**: On-device crash reporting (`crash_log.txt`, 1 MB limit) with automatic file-system path redaction (`redactPaths`) managed by `AppCrashReporter`.
+- **Data Encryption**: `FieldCipher` utility (`lib/core/utils/field_cipher.dart`) implementing AES-256-CBC + HMAC-SHA256 Encrypt-then-MAC with HKDF-SHA256 key separation and constant-time verification.
+- **Database & Startup Hardening**: `isarDbProvider` with automatic compaction (`compactOnLaunch`) and corrupted database backup/recovery, plus `appStartupTasksProvider` for decoupled feature pre-warming and `Isar` schema evolution guard tests.
+- **Resilience Primitives**: `CancellationToken` for cooperative async cancellation and `PlatformDetector` for testable platform checks.
 - **Store Compliance**: Top-level `SECURITY.md` vulnerability reporting policy and offline `doc/privacy_policy.md`.
 
 ### 📸 Automated Screenshot Testing
@@ -112,6 +113,12 @@ dart run flutter_launcher_icons
 
 # Generate Native Splash Screen
 dart run flutter_native_splash:create
+
+# Check architecture layer boundaries
+bash scripts/check_boundaries.sh
+
+# Check filtered test coverage threshold
+bash scripts/coverage.sh
 
 # Run full pre-push verification pipeline
 bash scripts/before_push.sh
