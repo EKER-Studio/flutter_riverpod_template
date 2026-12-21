@@ -1,6 +1,5 @@
 # 🚀 Flutter GitHub Template — Clean Architecture, Riverpod 3.x & Isar Community (v1.5.0)
 
-[![Release](https://img.shields.io/badge/Release-v1.5.0-blue.svg)](CHANGELOG.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.14+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![State](https://img.shields.io/badge/State-Riverpod_3.x-0553B1)](https://riverpod.dev)
@@ -62,8 +61,8 @@ Ultra-fast, offline-first local database providing reactive queries and watch st
 
 ### ⚙️ Platform & CI/CD Hardening
 - **Android**: Enabled R8 full-mode optimization (`proguard-rules.pro`), Java 17 desugaring (`desugar_jdk_libs:2.1.5`), release R8 minification, resource shrinking, and language/density/ABI bundle splits.
-- **iOS**: Normalized minimum deployment target to `14.0` in `Podfile` post-install configuration.
-- **Workflows**: GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) with Gradle caching, `.flutter-version` synchronization, and debug APK build verification.
+- **iOS**: Normalized minimum deployment target to `15.0` in `Podfile` post-install configuration.
+- **Workflows**: GitHub Actions CI ([`ci.yml`](.github/workflows/ci.yml)) with Gradle caching, `.fvmrc` synchronization, and debug APK build verification.
 - **Release Workflow**: Automated release packaging ([`release.yml`](.github/workflows/release.yml)) generating Android App Bundles (`.aab`) alongside APKs, uploading ProGuard debug symbols, and drafting GitHub Releases on `v*` tags.
 
 ---
